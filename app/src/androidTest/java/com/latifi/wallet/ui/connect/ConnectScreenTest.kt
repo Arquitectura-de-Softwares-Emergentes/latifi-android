@@ -11,6 +11,7 @@ import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
@@ -115,5 +116,11 @@ class ConnectScreenTest {
         rule.onNode(SemanticsMatcher.expectValue(SemanticsProperties.PaneTitle, text(R.string.connect_help_title))).assertExists()
         rule.onNodeWithText(text(R.string.connect_help_close)).performClick()
         assertEquals(1, closed)
+    }
+
+    @Test
+    fun theNoWalletLinkSaysWhatItDoesBeforeThePersonTapsIt() {
+        show(ConnectUiState(ConnectPhase.Idle))
+        rule.onNodeWithText(text(R.string.connect_nowallet_hint)).performScrollTo().assertIsDisplayed()
     }
 }

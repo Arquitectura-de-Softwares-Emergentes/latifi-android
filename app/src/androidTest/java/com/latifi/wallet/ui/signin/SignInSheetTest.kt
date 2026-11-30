@@ -104,4 +104,10 @@ class SignInSheetTest {
         rule.onNodeWithText(text(R.string.tx_reconnect)).assertIsDisplayed()
         rule.onNodeWithText(text(R.string.signin_cancel)).assertIsDisplayed()
     }
+
+    @Test
+    fun theReadyStateStatesThatNoMoneyMoves() {
+        show(SignInUiState(SignInPhase.Ready))
+        rule.onNodeWithText(text(R.string.signin_no_money)).assertIsDisplayed()
+    }
 }
