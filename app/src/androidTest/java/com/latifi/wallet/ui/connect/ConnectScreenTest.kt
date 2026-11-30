@@ -6,7 +6,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -101,7 +101,7 @@ class ConnectScreenTest {
             text(R.string.connect_nowallet),
             consent,
             text(R.string.test_money_notice),
-        ).map { rule.onNodeWithText(it).getBoundsInRoot().top.value }
+        ).map { rule.onNodeWithText(it).getUnclippedBoundsInRoot().top.value }
         assertTrue("reading order by position: $tops", tops == tops.sorted() && tops.distinct().size == tops.size)
     }
 
