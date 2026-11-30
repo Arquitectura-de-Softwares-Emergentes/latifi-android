@@ -21,7 +21,7 @@
     <string name="request_first_due">The first installment is due after a lender funds your request.</string>
     <string name="request_publish">Publish request</string>
     <string name="request_success_title">Your request is open</string>
-    <string name="request_success_body">Lenders can see it now. You will find it in Loans.</string>
+    <string name="request_success_body">Any lender with a connected wallet can fund it. When someone does, the money goes straight to your wallet. Check its status in Loans.</string>
     <string name="request_view_loans">View my loans</string>
     <string name="leave_title">Leave this request?</string>
     <string name="leave_body">Your changes will not be saved.</string>

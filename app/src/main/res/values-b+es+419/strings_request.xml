@@ -21,7 +21,7 @@
     <string name="request_first_due">La primera cuota vence después de que un prestamista fondee tu solicitud.</string>
     <string name="request_publish">Publicar solicitud</string>
     <string name="request_success_title">Tu solicitud está abierta</string>
-    <string name="request_success_body">Los prestamistas ya pueden verla. La encontrarás en Préstamos.</string>
+    <string name="request_success_body">Cualquier prestamista con su billetera conectada puede fondearla. Cuando alguien lo haga, el dinero llegará directo a tu billetera. Revisa su estado en Préstamos.</string>
     <string name="request_view_loans">Ver mis préstamos</string>
     <string name="leave_title">¿Salir de esta solicitud?</string>
     <string name="leave_body">Tus cambios no se guardarán.</string>
