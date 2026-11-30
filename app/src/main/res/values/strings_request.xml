@@ -29,4 +29,6 @@
     <string name="leave_stay">Keep editing request</string>
     <string name="request_late_title">What if I pay late?</string>
     <string name="request_late_body">Each day late lowers your reputation by 5 points, up to 100 per installment. More than 7 days late, the loan can be marked as defaulted and you lose 200 points.</string>
+    <string name="request_token_help">tUSD are test dollars with no real value.</string>
+    <string name="request_token_help_rate">tUSD are test dollars with no real value. 1 tUSD ≈ %1$s.</string>
 </resources>

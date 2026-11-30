@@ -29,4 +29,6 @@
     <string name="leave_stay">Seguir editando la solicitud</string>
     <string name="request_late_title">¿Y si me atraso?</string>
     <string name="request_late_body">Cada día de atraso resta 5 puntos a tu reputación, hasta 100 por cuota. Con más de 7 días de atraso, el préstamo puede quedar en incumplimiento y pierdes 200 puntos.</string>
+    <string name="request_token_help">Los tUSD son dólares de prueba sin valor real.</string>
+    <string name="request_token_help_rate">Los tUSD son dólares de prueba sin valor real. 1 tUSD ≈ %1$s.</string>
 </resources>

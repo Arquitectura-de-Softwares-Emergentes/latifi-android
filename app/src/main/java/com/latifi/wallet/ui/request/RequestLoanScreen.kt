@@ -66,6 +66,7 @@ import com.latifi.wallet.ui.theme.LatiFiTheme
 import com.latifi.wallet.ui.theme.LatiFiType
 import com.latifi.wallet.ui.theme.MinTouchTarget
 import com.latifi.wallet.ui.theme.Spacing
+import java.math.BigInteger
 
 /** Everything S09 can ask for, so the screen stays stateless and a test can drive it. */
 class RequestLoanActions(
@@ -197,7 +198,14 @@ private fun Step1(state: RequestLoanUiState, actions: RequestLoanActions) {
             }
         }
         val estimate = amountEstimate(state)
-        if (estimate != null) LocalValueLine(estimate)
+        if (estimate != null) {
+            LocalValueLine(
+                estimate,
+                color = MaterialTheme.colorScheme.onSurface,
+                style = MaterialTheme.typography.titleLarge,
+            )
+        }
+        TokenHelp(state)
     }
 
     FormField(
@@ -213,6 +221,18 @@ private fun Step1(state: RequestLoanUiState, actions: RequestLoanActions) {
     TermSection(state, actions)
 
     InstallmentsStepper(state.installments, actions)
+}
+
+/** Says what tUSD is and what one unit is worth in the local currency. */
+@Composable
+private fun TokenHelp(state: RequestLoanUiState) {
+    val one = LocalValueProvider.valueFrom(state.rates, TokenAmount(BigInteger.TEN.pow(TokenAmount.DECIMALS)), state.currency)
+    val text = if (one is LocalValue.Value) {
+        stringResource(R.string.request_token_help_rate, one.currency.format(one.amount, currentLocale()))
+    } else {
+        stringResource(R.string.request_token_help)
+    }
+    Text(text = text, style = MaterialTheme.typography.bodyLarge)
 }
 
 /** The local estimate of the typed amount, or null while it is not a number the calculator accepts. */
