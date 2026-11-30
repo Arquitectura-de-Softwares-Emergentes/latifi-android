@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import com.latifi.wallet.R
 import com.latifi.wallet.core.DateFormat
@@ -40,6 +41,7 @@ fun LocalValueLine(
     modifier: Modifier = Modifier,
     showStale: Boolean = true,
     color: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+    style: TextStyle = MaterialTheme.typography.bodyMedium,
 ) {
     when (value) {
         LocalValue.Loading -> Unit
@@ -52,7 +54,7 @@ fun LocalValueLine(
         is LocalValue.Value -> Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             Text(
                 text = stringResource(R.string.local_estimate, value.currency.format(value.amount, currentLocale())),
-                style = MaterialTheme.typography.bodyMedium,
+                style = style,
                 color = color,
             )
             if (showStale && value.stale) StaleRateCaption(value.asOf)

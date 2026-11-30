@@ -183,4 +183,22 @@ class RequestLoanScreenTest {
 
         rule.assertNoTruncatedText()
     }
+
+    @Test
+    fun theReviewStepExplainsLatePaymentsAndOpensTheTerms() {
+        var opened = 0
+        show(RequestLoanUiState(step = 2, amount = "100", preview = review()), { RequestLoanActions(onOpenTerms = { opened++ }) })
+
+        rule.onNodeWithText(text(R.string.request_late_title)).performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText(text(R.string.request_late_body)).performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText(text(R.string.terms_link)).performScrollTo().performClick()
+
+        assertEquals(1, opened)
+    }
+
+    @Test
+    fun theAmountFieldExplainsTheTestToken() {
+        show(RequestLoanUiState(), { RequestLoanActions() })
+        rule.onNodeWithText(text(R.string.request_token_help)).performScrollTo().assertExists()
+    }
 }
