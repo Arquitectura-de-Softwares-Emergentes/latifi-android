@@ -7,7 +7,7 @@
     <string name="connect_waiting">Waiting for your wallet</string>
     <string name="connect_nowallet">I do not have a wallet</string>
     <string name="connect_help_title">Getting a wallet</string>
-    <string name="connect_help_body">Install a wallet app from Google Play and create your account in it. Write down the recovery phrase it gives you (a list of words that can restore your wallet) and keep it private. Nobody at LatiFi will ever ask for it. Then come back and tap Connect wallet.</string>
+    <string name="connect_help_body">1. Install a wallet app from Google Play.\n2. Create your account in that app.\n3. Write down the recovery phrase it gives you (a list of words that can restore your wallet) and keep it private. Nobody at LatiFi will ever ask for it.\n4. Come back and tap Connect wallet.</string>
     <string name="connect_error_title">We could not connect</string>
     <string name="connect_error_body">Check that your wallet app is installed and open, then try again.</string>
     <string name="connect_retry">Retry connection</string>
@@ -36,4 +36,5 @@
     <string name="connect_help_close">Back to Connect wallet</string>
     <string name="signin_declined">You declined the request in your wallet. Nothing was sent.</string>
     <string name="signin_session_lost">Your wallet connection ended. Reconnect to continue.</string>
+    <string name="connect_nowallet_hint">No wallet yet? We show you how to get one, step by step.</string>
 </resources>

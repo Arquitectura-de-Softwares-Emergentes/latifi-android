@@ -23,6 +23,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.latifi.wallet.R
 import com.latifi.wallet.ui.components.PrimaryButton
@@ -74,6 +75,13 @@ fun ConnectScreen(
                         text = stringResource(R.string.connect_nowallet),
                         onClick = { onEvent(ConnectEvent.NoWallet) },
                         fillMaxWidth = true,
+                    )
+                    Text(
+                        text = stringResource(R.string.connect_nowallet_hint),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth(),
                     )
                 }
             }

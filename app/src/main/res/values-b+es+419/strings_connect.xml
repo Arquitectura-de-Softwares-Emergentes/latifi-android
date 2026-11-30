@@ -7,7 +7,7 @@
     <string name="connect_waiting">Esperando a tu billetera</string>
     <string name="connect_nowallet">No tengo una billetera</string>
     <string name="connect_help_title">Cómo obtener una billetera</string>
-    <string name="connect_help_body">Instala una app de billetera desde Google Play y crea tu cuenta en ella. Anota la frase de recuperación que te da (una lista de palabras que puede restaurar tu billetera) y mantenla en privado. Nadie en LatiFi te la pedirá jamás. Luego vuelve y toca Conectar billetera.</string>
+    <string name="connect_help_body">1. Instala una app de billetera desde Google Play.\n2. Crea tu cuenta en esa app.\n3. Anota la frase de recuperación que te da (una lista de palabras que puede restaurar tu billetera) y mantenla en privado. Nadie en LatiFi te la pedirá jamás.\n4. Vuelve y toca Conectar billetera.</string>
     <string name="connect_error_title">No pudimos conectar</string>
     <string name="connect_error_body">Revisa que la app de tu billetera esté instalada y abierta, y vuelve a intentarlo.</string>
     <string name="connect_retry">Reintentar conexión</string>
@@ -36,4 +36,5 @@
     <string name="connect_help_close">Volver a Conectar billetera</string>
     <string name="signin_declined">Rechazaste la solicitud en tu billetera. No se envió nada.</string>
     <string name="signin_session_lost">Se cerró la conexión con tu billetera. Reconéctala para continuar.</string>
+    <string name="connect_nowallet_hint">¿Aún no tienes una? Te mostramos paso a paso cómo conseguirla.</string>
 </resources>
