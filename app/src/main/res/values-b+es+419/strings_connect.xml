@@ -15,7 +15,7 @@
     <string name="terms_link">Términos y condiciones</string>
     <string name="privacy_link">Política de privacidad</string>
     <string name="signin_title">Confirma que eres tú</string>
-    <string name="signin_body">Tu billetera te pedirá firmar un mensaje corto. Solo prueba que la billetera es tuya. No mueve dinero y no tiene costo.</string>
+    <string name="signin_body">Tu billetera te pedirá confirmar que eres tú con un mensaje corto, parecido a desbloquear tu teléfono con la huella. Tu billetera puede llamar a este paso «Firmar».</string>
     <string name="signin_reauth_body">Tu sesión terminó por seguridad. Confirma de nuevo para continuar donde te quedaste.</string>
     <string name="signin_cta">Confirmar en la billetera</string>
     <string name="signin_cancel">Cancelar inicio de sesión</string>
@@ -37,4 +37,5 @@
     <string name="signin_declined">Rechazaste la solicitud en tu billetera. No se envió nada.</string>
     <string name="signin_session_lost">Se cerró la conexión con tu billetera. Reconéctala para continuar.</string>
     <string name="connect_nowallet_hint">¿Aún no tienes una? Te mostramos paso a paso cómo conseguirla.</string>
+    <string name="signin_no_money">No mueve dinero y no tiene costo.</string>
 </resources>

@@ -69,6 +69,14 @@ fun SignInSheet(
                     text = stringResource(if (state.reauth) R.string.signin_reauth_body else R.string.signin_body),
                     style = MaterialTheme.typography.bodyLarge,
                 )
+                Text(
+                    text = stringResource(R.string.signin_no_money),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(MaterialTheme.colorScheme.surfaceVariant, LatiFiShapes.card)
+                        .padding(Spacing.lg),
+                )
                 PrimaryButton(text = stringResource(R.string.signin_cta), onClick = { onEvent(SignInEvent.Confirm) })
             }
             SignInPhase.Waiting -> Row(
