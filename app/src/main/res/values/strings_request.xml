@@ -27,4 +27,6 @@
     <string name="leave_body">Your changes will not be saved.</string>
     <string name="leave_confirm">Leave request</string>
     <string name="leave_stay">Keep editing request</string>
+    <string name="request_late_title">What if I pay late?</string>
+    <string name="request_late_body">Each day late lowers your reputation by 5 points, up to 100 per installment. More than 7 days late, the loan can be marked as defaulted and you lose 200 points.</string>
 </resources>

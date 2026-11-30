@@ -1,6 +1,7 @@
 package com.latifi.wallet.ui.request
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -61,6 +62,7 @@ import com.latifi.wallet.ui.components.StepProgress
 import com.latifi.wallet.ui.components.TertiaryButton
 import com.latifi.wallet.ui.components.localEstimateText
 import com.latifi.wallet.ui.theme.LatiFiShapes
+import com.latifi.wallet.ui.theme.LatiFiTheme
 import com.latifi.wallet.ui.theme.LatiFiType
 import com.latifi.wallet.ui.theme.MinTouchTarget
 import com.latifi.wallet.ui.theme.Spacing
@@ -81,6 +83,7 @@ class RequestLoanActions(
     val onLeaveConfirmed: () -> Unit = {},
     val onStayEditing: () -> Unit = {},
     val onPublish: () -> Unit = {},
+    val onOpenTerms: () -> Unit = {},
 )
 
 /**
@@ -135,7 +138,7 @@ fun RequestLoanScreen(
             verticalArrangement = Arrangement.spacedBy(Spacing.lg),
         ) {
             StepProgress(step = state.step, total = 2)
-            if (state.step == 1) Step1(state, actions) else Step2(state)
+            if (state.step == 1) Step1(state, actions) else Step2(state, actions.onOpenTerms)
         }
     }
     if (state.leaveDialog) {
@@ -295,7 +298,7 @@ private fun InstallmentsStepper(installments: Int, actions: RequestLoanActions) 
 }
 
 @Composable
-private fun Step2(state: RequestLoanUiState) {
+private fun Step2(state: RequestLoanUiState, onOpenTerms: () -> Unit) {
     val preview = state.preview ?: return
     val locale = currentLocale()
     Text(
@@ -341,6 +344,7 @@ private fun Step2(state: RequestLoanUiState) {
         text = stringResource(R.string.request_first_due),
         style = MaterialTheme.typography.bodyLarge,
     )
+    LatePaymentNotice(onOpenTerms)
     Text(
         text = stringResource(R.string.network_fee_note),
         style = MaterialTheme.typography.bodyMedium,
@@ -353,6 +357,31 @@ private fun Step2(state: RequestLoanUiState) {
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
         )
+    }
+}
+
+/** What a late or missed payment does, stated before the person publishes the request. */
+@Composable
+private fun LatePaymentNotice(onOpenTerms: () -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(LatiFiTheme.colors.warningContainer, LatiFiShapes.card)
+            .padding(Spacing.lg),
+        verticalArrangement = Arrangement.spacedBy(Spacing.sm),
+    ) {
+        Text(
+            text = stringResource(R.string.request_late_title),
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.semantics { heading() },
+        )
+        Text(
+            text = stringResource(R.string.request_late_body),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+        TertiaryButton(text = stringResource(R.string.terms_link), onClick = onOpenTerms)
     }
 }
 

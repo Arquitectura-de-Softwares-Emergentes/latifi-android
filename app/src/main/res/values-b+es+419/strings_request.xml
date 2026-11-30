@@ -27,4 +27,6 @@
     <string name="leave_body">Tus cambios no se guardarán.</string>
     <string name="leave_confirm">Salir de la solicitud</string>
     <string name="leave_stay">Seguir editando la solicitud</string>
+    <string name="request_late_title">¿Y si me atraso?</string>
+    <string name="request_late_body">Cada día de atraso resta 5 puntos a tu reputación, hasta 100 por cuota. Con más de 7 días de atraso, el préstamo puede quedar en incumplimiento y pierdes 200 puntos.</string>
 </resources>
