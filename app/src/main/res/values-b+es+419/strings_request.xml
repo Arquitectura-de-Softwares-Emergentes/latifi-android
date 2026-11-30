@@ -21,10 +21,14 @@
     <string name="request_first_due">La primera cuota vence después de que un prestamista fondee tu solicitud.</string>
     <string name="request_publish">Publicar solicitud</string>
     <string name="request_success_title">Tu solicitud está abierta</string>
-    <string name="request_success_body">Los prestamistas ya pueden verla. La encontrarás en Préstamos.</string>
+    <string name="request_success_body">Cualquier prestamista con su billetera conectada puede fondearla. Cuando alguien lo haga, el dinero llegará directo a tu billetera. Revisa su estado en Préstamos.</string>
     <string name="request_view_loans">Ver mis préstamos</string>
     <string name="leave_title">¿Salir de esta solicitud?</string>
     <string name="leave_body">Tus cambios no se guardarán.</string>
     <string name="leave_confirm">Salir de la solicitud</string>
     <string name="leave_stay">Seguir editando la solicitud</string>
+    <string name="request_late_title">¿Y si me atraso?</string>
+    <string name="request_late_body">Cada día de atraso resta 5 puntos a tu reputación, hasta 100 por cuota. Con más de 7 días de atraso, el préstamo puede quedar en incumplimiento y pierdes 200 puntos.</string>
+    <string name="request_token_help">Los tUSD son dólares de prueba sin valor real.</string>
+    <string name="request_token_help_rate">Los tUSD son dólares de prueba sin valor real. 1 tUSD ≈ %1$s.</string>
 </resources>

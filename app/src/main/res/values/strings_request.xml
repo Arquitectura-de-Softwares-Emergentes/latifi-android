@@ -21,10 +21,14 @@
     <string name="request_first_due">The first installment is due after a lender funds your request.</string>
     <string name="request_publish">Publish request</string>
     <string name="request_success_title">Your request is open</string>
-    <string name="request_success_body">Lenders can see it now. You will find it in Loans.</string>
+    <string name="request_success_body">Any lender with a connected wallet can fund it. When someone does, the money goes straight to your wallet. Check its status in Loans.</string>
     <string name="request_view_loans">View my loans</string>
     <string name="leave_title">Leave this request?</string>
     <string name="leave_body">Your changes will not be saved.</string>
     <string name="leave_confirm">Leave request</string>
     <string name="leave_stay">Keep editing request</string>
+    <string name="request_late_title">What if I pay late?</string>
+    <string name="request_late_body">Each day late lowers your reputation by 5 points, up to 100 per installment. More than 7 days late, the loan can be marked as defaulted and you lose 200 points.</string>
+    <string name="request_token_help">tUSD are test dollars with no real value.</string>
+    <string name="request_token_help_rate">tUSD are test dollars with no real value. 1 tUSD ≈ %1$s.</string>
 </resources>

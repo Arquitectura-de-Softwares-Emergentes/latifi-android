@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
@@ -12,6 +13,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import androidx.navigation.compose.composable
+import com.latifi.wallet.BuildConfig
 import com.latifi.wallet.ui.common.ErrorCopy
 import com.latifi.wallet.ui.fund.FundEffect
 import com.latifi.wallet.ui.fund.FundScreen
@@ -70,6 +72,7 @@ private fun RequestLoanRoute(navController: NavHostController) {
     val viewModel: RequestLoanViewModel = hiltViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
 
     LaunchedEffect(viewModel) {
         viewModel.effects.collect { effect ->
@@ -101,6 +104,7 @@ private fun RequestLoanRoute(navController: NavHostController) {
             onLeaveConfirmed = viewModel::onLeaveConfirmed,
             onStayEditing = viewModel::onStayEditing,
             onPublish = viewModel::onPublish,
+            onOpenTerms = { runCatching { uriHandler.openUri(BuildConfig.TERMS_URL) } },
         ),
     )
 }
